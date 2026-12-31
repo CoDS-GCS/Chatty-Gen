@@ -19,11 +19,13 @@ Chatty-Gen generates dialogue benchmarks from a knowledge graph. You can use the
 5. [Contact](#contact)
 
 ## System Requirements
-The system requirements needed to run the codebase.
+The paper and the Docker image use these versions:
 
-- Operating System: [e.g., Ubuntu 20.04, macOS, Windows 10]
-- Python Version: [e.g., 3.8+]
-- Optional Software: [e.g., Docker, Docker Compose]
+- Operating System: Linux (the Docker image uses Ubuntu 22.04)
+- Python Version: 3.10
+- SPARQL Endpoint: Virtuoso 7.2.5.2
+- Python Libraries: see [requirements.txt](requirements.txt)
+- Optional Software: Docker and Docker Compose
 
 ## Installation 
 
