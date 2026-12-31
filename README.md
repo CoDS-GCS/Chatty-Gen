@@ -1,16 +1,22 @@
-This repository is dedicated to our paper titled "Dialogue Benchmark Generation from Knowledge Graphs with Cost-Effective Retrieval-Augmented LLMs" published in SIGMOD 2025. The full paper can be accessed [here](https://dl.acm.org/doi/abs/10.1145/3709681).
+# Chatty-Gen: Dialogue Benchmark Generation from Knowledge Graphs
+
+Chatty-Gen generates dialogue benchmarks from a knowledge graph. You can use these benchmarks to train and evaluate a chatbot in a specific domain. Chatty-Gen splits the generation into stages and validates the output of each stage, so it also works with smaller open-source LLMs.
+
+**Paper:** [Dialogue Benchmark Generation from Knowledge Graphs with Cost-Effective Retrieval-Augmented LLMs](https://doi.org/10.1145/3709681), SIGMOD 2025. [arXiv](https://arxiv.org/abs/2501.09928)
+
+**Main result:** On DBpedia, Chatty-Gen generates a benchmark in 10 minutes, compared with 30 hours for Maestro. For 20 entities, it generates dialogues of comparable quality to the ConvQuestions benchmark in about 15 minutes for $0.27. The manual process costs approximately 100 euros.
+
+[Installation](#installation) | [Run the experiments](#run-experiments) | [Citation](#citing-our-work)
+
+![Chatty-Gen architecture](Architecture.png)
 
 ## Table of Contents
 
-1. [Abstract](#Abstract)
-2. [System Requirements](#system-requirements)
-3. [Installation](#installation)
-4. [Run Experiments](#run-experiments)
+1. [System Requirements](#system-requirements)
+2. [Installation](#installation)
+3. [Run Experiments](#run-experiments)
+4. [Citation](#citing-our-work)
 5. [Contact](#contact)
-
-## Abstract
-Dialogue benchmarks are crucial in training and evaluating chatbots engaging in domain-specific conversations. Knowledge graphs (KGs) represent semantically rich and well-organized data spanning various domains, such as DBLP, DBpedia, and YAGO. Traditionally, dialogue benchmarks have been manually created from documents, neglecting the potential of KGs in automating this process. Some question-answering benchmarks are automatically generated using extensive preprocessing from KGs, but they do not support dialogue generation. This paper introduces Chatty-Gen, a novel multi-stage retrieval-augmented generation platform for automatically generating high-quality dialogue benchmarks tailored to a specific domain using a KG. Chatty-Gen decomposes the generation process into manageable stages and uses assertion rules for automatic validation between stages. Our approach enables control over intermediate results to prevent time-consuming restarts due to hallucinations. It also reduces reliance on costly and more powerful commercial LLMs. Chatty-Gen eliminates upfront processing of the entire KG using efficient query-based retrieval to find representative subgraphs based on the dialogue context. Our experiments with several real and large KGs demonstrate that Chatty-Gen significantly outperforms state-of-the-art systems and ensures consistent model and system performance across multiple LLMs of diverse capabilities, such as GPT-4o, Gemini 1.5, Llama 3, and Mistral.
-![GitHub Logo](Architecture.png)
 
 ## System Requirements
 The system requirements needed to run the codebase.
